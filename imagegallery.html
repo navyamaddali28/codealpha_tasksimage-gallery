@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cake Workshop 🍰</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fff7fb;
+  --accent:#ff5c8d;
+  --accent-2:#ff2f6d;
+  --muted:#6b6b6b;
+  --card-bg:#ffffff;
+  --glass:rgba(255,255,255,0.6);
+  --max-width:1100px;
+  --radius:12px;
+  --soft-shadow:0 6px 18px rgba(17,17,17,0.06);
+  --transition:250ms cubic-bezier(.2,.9,.3,1);
+}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui;
+  background:linear-gradient(180deg,#fff7fb 0%,#fff0f6 100%);
+  color:#222;
+  line-height:1.45;
+  padding-bottom:40px;
+}
+.navbar{
+  background:transparent;
+  padding:.8rem 1.2rem;
+  border:0;
+}
+.brand-wrap{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+}
+.brand-logo{
+  width:48px;height:48px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:var(--soft-shadow);
+}
+.nav-link{
+  color:#444!important;
+  font-weight:500;
+}
+.hero{
+  max-width:var(--max-width);
+  margin:18px auto 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:18px;
+  border-radius:var(--radius);
+  background:linear-gradient(90deg,rgba(255,255,255,0.65),rgba(255,255,255,0.85));
+  box-shadow:var(--soft-shadow);
+  backdrop-filter:blur(6px);
+}
+.hero-left h1{
+  margin:0;
+  font-size:1.4rem;
+  color:var(--accent);
+  font-weight:800;
+}
+.hero-left p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+.btn-register{
+  background:var(--accent);
+  color:white;
+  padding:10px 20px;
+  border-radius:999px;
+  border:0;
+  font-weight:700;
+  transition:transform var(--transition),box-shadow var(--transition);
+  box-shadow:0 6px 18px rgba(255,92,141,0.14);
+}
+.btn-register:hover{
+  transform:translateY(-3px);
+  background:var(--accent-2);
+  box-shadow:0 18px 34px rgba(255,92,141,0.12);
+}
+.filters{
+  max-width:var(--max-width);
+  margin:20px auto;
+  display:flex;
+  gap:.6rem;
+  align-items:center;
+  padding:6px;
+  flex-wrap:wrap;
+}
+.filter-btn{
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.06);
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all var(--transition);
+  color:#555;
+}
+.filter-btn.active{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(255,92,141,0.12);
+}
+.gallery{
+  max-width:var(--max-width);
+  margin:12px auto;
+  display:grid;
+  gap:18px;
+  grid-template-columns:repeat(3,1fr);
+  padding:0 12px;
+}
+.card-mini{
+  background:var(--card-bg);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--soft-shadow);
+  border:1px solid rgba(12,12,12,0.03);
+  transition:transform var(--transition),box-shadow var(--transition);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  min-height:260px;
+}
+.card-mini:hover{
+  transform:translateY(-8px);
+  box-shadow:0 22px 42px rgba(17,17,17,0.08);
+}
+.card-media{
+  height:190px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.card-media img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform 450ms cubic-bezier(.2,.9,.3,1);
+}
+.card-mini:hover .card-media img{
+  transform:scale(1.06);
+}
+.card-body-mini{
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1;
+}
+.card-body-mini h5{
+  margin:0;
+  color:var(--accent);
+  font-size:1rem;
+  font-weight:700;
+}
+.card-body-mini p{
+  margin:0;
+  font-size:.9rem;
+  color:var(--muted);
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+@media(max-width:992px){
+  .gallery{grid-template-columns:repeat(2,1fr);}
+  .hero{padding:14px;}
+}
+@media(max-width:560px){
+  .gallery{grid-template-columns:1fr;gap:12px;}
+  .hero{flex-direction:column;align-items:flex-start;gap:10px;}
+}
+.lightbox{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(6,6,6,0.6);
+  z-index:1100;
+  padding:20px;
+}
+.lightbox.active{display:flex;}
+.lightbox-panel{
+  max-width:1000px;
+  width:100%;
+  border-radius:12px;
+  background:transparent;
+  position:relative;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+}
+.lightbox-img{
+  max-height:80vh;
+  max-width:100%;
+  border-radius:10px;
+  box-shadow:0 28px 60px rgba(0,0,0,0.45);
+}
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,0.9);
+  border-radius:999px;
+  border:0;
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+.lightbox-close{
+  right:-6px;
+  top:-6px;
+  transform:none;
+  width:38px;
+  height:38px;
+}
+.lightbox-prev{left:-18px;}
+.lightbox-next{right:-18px;}
+.lightbox-caption{
+  position:absolute;
+  bottom:-52px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#fff;
+  font-weight:600;
+  font-size:.98rem;
+  text-shadow:0 6px 18px rgba(0,0,0,0.55);
+}
+footer{
+  max-width:var(--max-width);
+  margin:28px auto 0;
+  padding:14px;
+  text-align:center;
+  color:#fff;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  box-shadow:var(--soft-shadow);
+}
+button:focus,a:focus{
+  outline:3px solid rgba(255,92,141,0.18);
+  outline-offset:2px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="container-fluid" style="max-width:var(--max-width);padding:0 12px;">
+    <div class="d-flex align-items-center justify-content-between w-100">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-wrap">
+          <div class="brand-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3C10.35 3 9 4.35 9 6c0 .55.22 1.05.59 1.41L12 10l2.41-2.59C14.78 7.05 15 6.55 15 6c0-1.65-1.35-3-3-3z"/>
+              <path d="M17 9h-1.2l-.8 3h-8l-.8-3H5a1 1 0 0 0-1 1v2.5C4 16.43 7.58 20 12 20s8-3.57 8-7.5V10a1 1 0 0 0-1-1z"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:800;color:#222;">Student Cake Workshop</div>
+            <div style="font-size:.78rem;color:var(--muted);margin-top:2px;">Bake • Learn • Share</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-none d-md-flex align-items-center gap-2">
+        <a class="nav-link" href="#">Home</a>
+        <a class="nav-link" href="#">Login</a>
+        <a class="nav-link" href="./register.html">Register</a>
+        <a class="btn-register" href="./register.html">Join Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <h1>Welcome to the Student Cake Workshop 🎂</h1>
+    <p>Learn to bake delightful cupcakes — quick classes, hands-on practice and tasty results.</p>
+  </div>
+  <div class="hero-right">
+    <a class="btn-register" href="./register.html">Register Now</a>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="fruit">Fruit</button>
+  <button class="filter-btn" data-filter="chocolate">Chocolate</button>
+  <button class="filter-btn" data-filter="vanilla">Vanilla</button>
+  <button class="filter-btn" data-filter="fun">Fun</button>
+</div>
+
+<main class="gallery" id="gallery">
+  <article class="card-mini" tabindex="0" data-index="0" data-category="fruit">
+    <div class="card-media">
+      <img src="https://png.pngtree.com/png-clipart/20240314/original/pngtree-cupcake-png-with-ai-generated-png-image_14589268.png" alt="Strawberry Cupcakes" loading="lazy">
+    </div>
+    <div class="card-body-mini">
+      <h5>🍓 Strawberry Cupcakes</h5>
+      <p>Light and fruity with real strawberry puree and pink buttercream — a burst of berry goodness!</p>
+    </div>
+  </article>
+
+  <article class="card-mini" tabindex="0" data-index="1" data-category="chocolate">
+    <div class="card-media">
+      <img src="https://png.pngtree.com/png-vector/20241227/ourmid/pngtree-red-velvet-cupcake-png-image_14891118.png" alt="Red Velvet Cupcakes" loading="lazy">
+    </div>
+    <div class="card-body-mini">
+      <h5>❤️ Red Velvet Cupcakes</h5>
+      <p>Soft and rich with a hint of cocoa, topped with tangy cream cheese frosting.</p>
+    </div>
+  </article>
+
+  <article class="card-mini" tabindex="0" data-index="2" data-category="chocolate">
+    <div class="card-media">
+      <img src="https://png.pngtree.com/png-clipart/20241114/original/pngtree-oreo-chocolate-cupcake-png-image_17022858.png" alt="Chocolate Cupcakes" loading="lazy">
+    </div>
+    <div class="card-body-mini">
+      <h5>🟤 Chocolate Cupcakes</h5>
+      <p>Rich and indulgent chocolate flavor topped with creamy ganache — pure bliss!</p>
+    </div>
+  </article>
+
+  <article class="card-mini" tabindex="0" data-index="3" data-category="fruit">
+    <div class="card-media">
+      <img src="https://png.pngtree.com/png-vector/20241225/ourmid/pngtree-purple-cupcake-illustration-png-image_14868384.png" alt="Blackcurrant Cupcakes" loading="lazy">
+    </div>
+    <div class="card-body-mini">
+      <h5>🟣 Blackcurrant Cupcakes</h5>
+      <p>A tangy twist with deep berry flavor — perfect for fruit lovers.</p>
+    </div>
+  </article>
+
+  <article class="card-mini" tabindex="0" data-index="4" data-category="vanilla">
+    <div class="card-media">
+      <img src="https://png.pngtree.com/png-clipart/20240905/original/pngtree-vanilla-cupcake-with-sprinkles-png-image_15941313.png" alt="Vanilla Cupcakes" loading="lazy">
+    </div>
+    <div class="card-body-mini">
+      <h5>🧁 Vanilla Cupcakes</h5>
+      <p>Classic, soft, and buttery with a smooth vanilla frosting — simple yet elegant.</p>
+    </div>
+  </article>
+
+  <article class="card-mini" tabindex="0" data-index="5" data-category="fun">
+    <div class="card-media">
+      <img src="https://png.pngtree.com/png-clipart/20241102/original/pngtree-rainbow-cupcake-png-image_16657746.png" alt="Rainbow Cupcakes" loading="lazy">
+    </div>
+    <div class="card-body-mini">
+      <h5>🌈 Rainbow Cupcakes</h5>
+      <p>A colorful swirl of happiness in every bite — bake, smile, and share!</p>
+    </div>
+  </article>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-panel">
+    <button class="lightbox-close" id="lb-close">&times;</button>
+    <button class="lightbox-prev" id="lb-prev">&#10094;</button>
+    <img class="lightbox-img" id="lb-img" src="" alt="">
+    <button class="lightbox-next" id="lb-next">&#10095;</button>
+    <div class="lightbox-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Student Cake Workshop | Made with ❤️ by Navya Maddali
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function(){
+  const gallery=document.getElementById('gallery');
+  const items=Array.from(gallery.querySelectorAll('.card-mini'));
+  const filterButtons=Array.from(document.querySelectorAll('.filter-btn'));
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lb-img');
+  const lbCaption=document.getElementById('lb-caption');
+  const lbClose=document.getElementById('lb-close');
+  const lbPrev=document.getElementById('lb-prev');
+  const lbNext=document.getElementById('lb-next');
+  let currentIndex=0;
+  const total=items.length;
+
+  function openLightbox(index){
+    const it=items[index];
+    if(!it) return;
+    const img=it.querySelector('img');
+    lbImg.src=img.src;
+    lbImg.alt=img.alt||'';
+    lbCaption.textContent=it.querySelector('h5').textContent;
+    lb.classList.add('active');
+    lb.setAttribute('aria-hidden','false');
+    currentIndex=index;
+    lbClose.focus();
+  }
+
+  function closeLightbox(){
+    lb.classList.remove('active');
+    lb.setAttribute('aria-hidden','true');
+    lbImg.src='';
+  }
+
+  function next(){
+    const nextIndex=(currentIndex+1)%total;
+    openLightbox(nextIndex);
+  }
+
+  function prev(){
+    const prevIndex=(currentIndex-1+total)%total;
+    openLightbox(prevIndex);
+  }
+
+  items.forEach((card,i)=>{
+    card.addEventListener('click',()=>openLightbox(i));
+    card.addEventListener('keydown',(e)=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        openLightbox(i);
+      }
+    });
+  });
+
+  lbClose.addEventListener('click',closeLightbox);
+  lbPrev.addEventListener('click',prev);
+  lbNext.addEventListener('click',next);
+
+  lb.addEventListener('click',(e)=>{
+    if(e.target===lb) closeLightbox();
+  });
+
+  document.addEventListener('keydown',(e)=>{
+    if(lb.classList.contains('active')){
+      if(e.key==='ArrowRight') next();
+      if(e.key==='ArrowLeft') prev();
+      if(e.key==='Escape') closeLightbox();
+    }
+  });
+
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      filterButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter=btn.dataset.filter;
+      items.forEach(it=>{
+        const cat=it.dataset.category||'';
+        if(filter==='all'||cat===filter){
+          it.style.display='';
+          it.style.opacity=0;
+          requestAnimationFrame(()=>it.style.opacity=1);
+        } else {
+          it.style.display='none';
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load',()=>{
+    items.forEach((it,idx)=>{
+      it.style.transition='opacity 420ms ease,transform 420ms ease';
+      it.style.opacity=0;
+      it.style.transform='translateY(8px)';
+      setTimeout(()=>{
+        it.style.opacity=1;
+        it.style.transform='translateY(0)';
+      },90*idx);
+    });
+  });
+
+  (function addSwipe(el){
+    let startX=0,startY=0;
+    el.addEventListener('touchstart',(e)=>{
+      const t=e.touches[0];
+      startX=t.clientX;startY=t.clientY;
+    },{passive:true});
+    el.addEventListener('touchend',(e)=>{
+      const t=e.changedTouches[0];
+      const dx=t.clientX-startX;
+      const dy=t.clientY-startY;
+      if(Math.abs(dx)>50&&Math.abs(dy)<80){
+        if(dx>0) prev(); else next();
+      }
+    });
+  })(lb);
+
+})();
+</script>
+
+</body>
+</html>
